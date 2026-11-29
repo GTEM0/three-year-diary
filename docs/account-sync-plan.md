@@ -29,3 +29,13 @@
 - First release: iPadOS, iOS and Android phones/tablets, including Galaxy phones and Galaxy Tab.
 - Validate on iPad first, then iPhone and Android. Share Capacitor application code and local-first data model.
 - Windows and macOS are deferred until mobile release is stable; no desktop build work in the initial release.
+
+## Owner-approved release gates
+1. Build mobile apps.
+2. Install on owner device (iPad first).
+3. Owner real-use testing.
+4. Share beta installation links with trusted testers.
+5. Fix issues and incorporate feedback.
+6. Final offline, recovery, security and cross-device tests.
+7. Public store release.
+Defer paid developer enrollment until necessary; iOS native device installation and TestFlight distribution may require signing/enrollment before public release. Obtain explicit approval before any cost. Android APK sideloading may be used for private testing. Desktop follows stable mobile release.
