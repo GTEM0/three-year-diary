@@ -59,3 +59,6 @@ For each feature: implement, run feasible automated checks, fix failures, rerun 
 
 ## Android integrated preview v0.3 acceptance gates
 Before packaging: verify offline restart behavior, account-scoped photo storage and restore, integrated diary UI, native photo zoom and backup, and stable update signing. Preserve existing preview installations and guest records. Do not uninstall prior builds to upgrade. Verify CI build and distinguish build success from device test success. No paid infrastructure or signing enrollment without owner approval.
+
+## Private photo storage prototype
+Created private bucket diary-photos-private with 5 MiB per object and JPEG/PNG/WebP/HEIC/HEIF allowlist. Authenticated SELECT and INSERT restricted to first path segment matching auth.uid(); no update/delete policy yet. Verified bucket configuration and policy definitions via SQL. Actual cross-account API access, upload/download, quota enforcement, deletion lifecycle, and recovery remain unverified. Do not enable automatic photo upload until those gates are met.
