@@ -62,3 +62,6 @@ Before packaging: verify offline restart behavior, account-scoped photo storage 
 
 ## Private photo storage prototype
 Created private bucket diary-photos-private with 5 MiB per object and JPEG/PNG/WebP/HEIC/HEIF allowlist. Authenticated SELECT and INSERT restricted to first path segment matching auth.uid(); no update/delete policy yet. Verified bucket configuration and policy definitions via SQL. Actual cross-account API access, upload/download, quota enforcement, deletion lifecycle, and recovery remain unverified. Do not enable automatic photo upload until those gates are met.
+
+## Local-only fallback on cloud capacity exhaustion (owner requirement)
+Always commit text and photos locally first. If cloud capacity is exhausted, stop automatic uploads for affected records, retain local originals and pending metadata, and show a persistent local-only badge and backup warning with a direct backup action. Distinguish confirmed quota errors from network/auth failures and per-file size limits. Never claim local save or backup success until verified. Allow manual retry after capacity is available; do not silently discard or overwrite pending data. Full backup must include photos and text, with restore validation. If local storage also fails, show a separate urgent warning and preserve unsaved input where possible. No automatic paid upgrade.
