@@ -56,3 +56,6 @@ Prioritize functionality and design during private prototype development. Mainta
 
 ## Iterative development workflow
 For each feature: implement, run feasible automated checks, fix failures, rerun checks, then proceed to the next feature without waiting for owner approval unless a product decision, cost, credential, or physical device test is required. Batch owner-facing device tests at coherent milestones. Record actual test evidence and distinguish untested behavior from passing checks. Never bypass mandatory security release gates.
+
+## Android integrated preview v0.3 acceptance gates
+Before packaging: verify offline restart behavior, account-scoped photo storage and restore, integrated diary UI, native photo zoom and backup, and stable update signing. Preserve existing preview installations and guest records. Do not uninstall prior builds to upgrade. Verify CI build and distinguish build success from device test success. No paid infrastructure or signing enrollment without owner approval.
