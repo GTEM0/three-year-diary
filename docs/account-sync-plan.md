@@ -47,3 +47,6 @@ Defer paid developer enrollment until necessary; iOS native device installation 
 
 ## Android preview feedback — account priority
 Prioritize optional account authentication, automatic text sync, opt-in photo sync, and verified recovery on a second device before external beta distribution. Keep guest offline use and independent export. Preserve existing preview data; do not uninstall or silently migrate/overwrite. Account isolation and recovery tests are release gates.
+
+## Authentication smoke test — 2026-11-29
+User verified email/password login and cloud test record retrieval on iPad Safari. Test page uses reserved date 1900-01-01; exclude it from diary sync. Next gate: isolated account-local diary storage, explicit guest import, revision-based conflict detection, offline queue, logout isolation and cross-account tests before enabling production sync. Photo sync remains disabled until private storage policies and recovery are verified.
