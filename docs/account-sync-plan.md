@@ -65,3 +65,6 @@ Created private bucket diary-photos-private with 5 MiB per object and JPEG/PNG/W
 
 ## Local-only fallback on cloud capacity exhaustion (owner requirement)
 Always commit text and photos locally first. If cloud capacity is exhausted, stop automatic uploads for affected records, retain local originals and pending metadata, and show a persistent local-only badge and backup warning with a direct backup action. Distinguish confirmed quota errors from network/auth failures and per-file size limits. Never claim local save or backup success until verified. Allow manual retry after capacity is available; do not silently discard or overwrite pending data. Full backup must include photos and text, with restore validation. If local storage also fails, show a separate urgent warning and preserve unsaved input where possible. No automatic paid upgrade.
+
+## Built-in emoticons
+Use stable semantic emotion IDs independent of artwork. Support inline insertion and optional daily mood, offline assets, backup and sync. Owner requests Pepe artwork for testing only; do not commit unlicensed artwork to the public repository or public APK. Use locally supplied test assets or authorized artwork, and replace the test pack with original/licensed art before public release. Preserve emotion IDs and existing entries when replacing packs.
