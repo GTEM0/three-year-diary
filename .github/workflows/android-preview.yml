@@ -22,13 +22,15 @@ jobs:
         run: |
           mkdir -p mobile-preview/www
           cp index.html mobile-preview/www/
+          cp mobile/android-preview.js mobile-preview/www/
+          sed -i 's@</html>@<script src="android-preview.js"></script></html>@' mobile-preview/www/index.html
           for f in manifest.json icon.svg sw.js; do
             if [ -f "$f" ]; then cp "$f" mobile-preview/www/; fi
           done
           cd mobile-preview
           npm init -y
-          npm install --save-exact @capacitor/core@7.4.3 @capacitor/cli@7.4.3 @capacitor/android@7.4.3
-          npx cap init "오늘, 3년" com.gtem0.threeyeardiary --web-dir www
+          npm install --save-exact @capacitor/core@7.4.3 @capacitor/cli@7.4.3 @capacitor/android@7.4.3 @capacitor/filesystem@7 @capacitor/share@7
+          npx cap init "오늘, 3년 테스트2" com.gtem0.threeyeardiary.preview2 --web-dir www
           npx cap add android
           npx cap sync android
       - name: Build debug APK
@@ -36,6 +38,6 @@ jobs:
         run: bash gradlew assembleDebug
       - uses: actions/upload-artifact@v4
         with:
-          name: three-year-diary-android-preview
+          name: three-year-diary-android-preview-v2
           path: mobile-preview/android/app/build/outputs/apk/debug/app-debug.apk
           if-no-files-found: error
