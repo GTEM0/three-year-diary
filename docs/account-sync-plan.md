@@ -44,3 +44,6 @@ Defer paid developer enrollment until necessary; iOS native device installation 
 - Build and privately distribute Android APK for Galaxy phones and Galaxy Tab first; validate offline first launch, native storage, backup, optional account sync and recovery.
 - Owner testing requires access to an Android device or trusted tester; owner currently uses iPad. Retain PWA for interim iPad use.
 - iOS/iPadOS native builds follow Android validation; desktop remains deferred. No paid enrollment without approval.
+
+## Android preview feedback — account priority
+Prioritize optional account authentication, automatic text sync, opt-in photo sync, and verified recovery on a second device before external beta distribution. Keep guest offline use and independent export. Preserve existing preview data; do not uninstall or silently migrate/overwrite. Account isolation and recovery tests are release gates.
