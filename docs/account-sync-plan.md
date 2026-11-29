@@ -39,3 +39,8 @@
 6. Final offline, recovery, security and cross-device tests.
 7. Public store release.
 Defer paid developer enrollment until necessary; iOS native device installation and TestFlight distribution may require signing/enrollment before public release. Obtain explicit approval before any cost. Android APK sideloading may be used for private testing. Desktop follows stable mobile release.
+
+## Updated release priority — Android first (supersedes iPad-first)
+- Build and privately distribute Android APK for Galaxy phones and Galaxy Tab first; validate offline first launch, native storage, backup, optional account sync and recovery.
+- Owner testing requires access to an Android device or trusted tester; owner currently uses iPad. Retain PWA for interim iPad use.
+- iOS/iPadOS native builds follow Android validation; desktop remains deferred. No paid enrollment without approval.
