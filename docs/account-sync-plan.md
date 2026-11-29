@@ -18,3 +18,9 @@
 - Native gallery reference and biometric lock follow core recovery tests.
 - Use cloud CI for builds; iOS signing and store enrollment require owner authorization. No paid services without approval.
 - Keep production PWA unchanged until native and sync tests pass.
+
+## Desktop release scope
+- Add independently installable Windows and macOS applications; evaluate Tauri as preferred desktop shell, sharing bundled UI and domain logic with Capacitor mobile apps.
+- Desktop first launch and diary/photo editing must work offline without login; native local persistence, JSON import/export and optional account sync share the mobile data model.
+- Responsive desktop layout, keyboard shortcuts and file drag/drop are desktop-specific candidates.
+- Test cross-platform sync, conflict recovery and account isolation across Windows, macOS, iOS/iPadOS and Android. Cloud CI builds; signing/notarization and distribution requirements must be verified before release. No paid signing or distribution services without approval.
