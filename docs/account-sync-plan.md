@@ -24,3 +24,8 @@
 - Desktop first launch and diary/photo editing must work offline without login; native local persistence, JSON import/export and optional account sync share the mobile data model.
 - Responsive desktop layout, keyboard shortcuts and file drag/drop are desktop-specific candidates.
 - Test cross-platform sync, conflict recovery and account isolation across Windows, macOS, iOS/iPadOS and Android. Cloud CI builds; signing/notarization and distribution requirements must be verified before release. No paid signing or distribution services without approval.
+
+## Release priority (owner decision)
+- First release: iPadOS, iOS and Android phones/tablets, including Galaxy phones and Galaxy Tab.
+- Validate on iPad first, then iPhone and Android. Share Capacitor application code and local-first data model.
+- Windows and macOS are deferred until mobile release is stable; no desktop build work in the initial release.
