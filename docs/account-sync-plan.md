@@ -53,3 +53,6 @@ User verified email/password login and cloud test record retrieval on iPad Safar
 
 ## Development priorities and security responsibilities
 Prioritize functionality and design during private prototype development. Maintain baseline security throughout: owner-only RLS, no privileged client keys, account-local isolation, revision-checked writes, safe rendering, explicit migration and recoverable backups. Developer assistant owns code review and feasible automated security tests; owner focuses on device usability and product decisions. Before external beta, require cross-account authorization and concurrency tests, logout isolation, private photo storage, and recovery verification. Advanced controls including MFA, CAPTCHA, abuse monitoring and E2EE feasibility/recovery design are evaluated before public release. Do not claim independent penetration testing or complete security without evidence.
+
+## Iterative development workflow
+For each feature: implement, run feasible automated checks, fix failures, rerun checks, then proceed to the next feature without waiting for owner approval unless a product decision, cost, credential, or physical device test is required. Batch owner-facing device tests at coherent milestones. Record actual test evidence and distinguish untested behavior from passing checks. Never bypass mandatory security release gates.
