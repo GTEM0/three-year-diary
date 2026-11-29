@@ -9,3 +9,12 @@
 - Photos: retain economy/high/original modes. Native app roadmap: optional gallery reference with retained thumbnail and broken-reference handling; independent storage remains available.
 - Stages: provision Supabase; schema/security; auth UI; guest migration; offline sync; photo sync; recovery and privacy tests. Existing v0.9.1 remains unchanged until tested.
 - Cost: begin on free tier subject to provider limits; monitor storage/egress before public beta.
+
+## Native app release direction
+- Excel is a comparison only; no Excel integration required.
+- Package the existing UI with Capacitor for iOS and Android; bundle assets locally, not a remote website wrapper.
+- Migrate local persistence to native SQLite and private app files, preserving import of existing JSON backups.
+- Guest use works without network or account, including first launch. Optional authentication and sync must not block local writes.
+- Native gallery reference and biometric lock follow core recovery tests.
+- Use cloud CI for builds; iOS signing and store enrollment require owner authorization. No paid services without approval.
+- Keep production PWA unchanged until native and sync tests pass.
