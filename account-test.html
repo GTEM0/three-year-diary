@@ -1,2 +1,64 @@
-<!doctype html><html lang="ko"><meta charset="utf-8"><meta name="viewport" content="width=device-width,initial-scale=1"><title>오늘, 3년 계정 테스트</title><style>body{font:16px system-ui;background:#f7f4eb;color:#343d32;max-width:420px;margin:40px auto;padding:20px}input,button{font:inherit;padding:12px;border:1px solid #71876b;border-radius:8px;margin:5px 0}input{box-sizing:border-box;width:100%}button{background:#fffdf8;color:#263b2b;font-weight:700;min-height:48px;min-width:110px;-webkit-appearance:none;appearance:none}button[value=login]{background:#36583d;color:#fff}input{background:#fff;color:#202820;color-scheme:light}button:disabled{opacity:.65}#status{white-space:pre-wrap}</style><h1>오늘, 3년</h1><p>계정 연결 테스트 · 일기 데이터는 전송하지 않습니다.</p><form id="auth"><label>이메일<input id="email" type="email" autocomplete="email" required></label><label>비밀번호<input id="pw" type="password" autocomplete="current-password" minlength="8" required></label><button type="submit" value="login">로그인</button> <button type="submit" value="signup">회원가입</button></form><section id="cloud" hidden><h2>클라우드 저장 테스트</h2><p>실제 일기와 별도로 테스트 문장만 입력하세요.</p><input id="sample" maxlength="500" placeholder="테스트 문장"><button id="upload">서버 저장</button> <button id="download">서버 불러오기</button><p id="cloudStatus" role="status"></p></section><button id="logout" hidden>로그아웃</button><p id="status" role="status"></p><script>const url='https://yqizrdyxawydbexekmak.supabase.co',key='sb_publishable_h8g8x-nA5RBhgbNMgh4Brg_AeHS9vQV';const $=id=>document.getElementById(id);let token=null,uid=null;async function call(path,body,access){const res=await fetch(url+'/auth/v1/'+path,{method:'POST',headers:{apikey:key,'Content-Type':'application/json',...(access?{Authorization:'Bearer '+access}:{})},body:JSON.stringify(body)});const t=await res.text();const j=t?JSON.parse(t):{};if(!res.ok)throw Error(j.msg||j.message||j.error_description||'요청 실패');return j}function state(t){token=t;$('cloud').hidden=!t;if(!t){uid=null;$('sample').value='';$('cloudStatus').textContent=''}$('auth').hidden=!!t;$('logout').hidden=!t} $('auth').onsubmit=async e=>{e.preventDefault();const buttons=$('auth').querySelectorAll('button');buttons.forEach(b=>b.disabled=true);try{const signup=e.submitter.value==='signup';const j=await call(signup?'signup':'token?grant_type=password',{email:$('email').value.trim(),password:$('pw').value});$('pw').value='';if(j.access_token){uid=j.user.id;state(j.access_token);$('status').textContent='로그인 성공 · 일기 동기화는 아직 연결하지 않았습니다.'}else $('status').textContent='가입 요청 완료. 이메일 인증 후 로그인하세요.'}catch(e){$('status').textContent=e.message}finally{buttons.forEach(b=>b.disabled=false)}};$('logout').onclick=async()=>{try{await call('logout',{},token);state(null);$('status').textContent='로그아웃 완료'}catch(e){$('status').textContent='로그아웃 실패: '+e.message}};async function cloud(write){const t=token,u=uid;if(!t||!u)return;const buttons=[$('upload'),$('download')];buttons.forEach(b=>b.disabled=true);try{const endpoint=url+'/rest/v1/diary_entries';const headers={apikey:key,Authorization:'Bearer '+t,'Content-Type':'application/json'};const response=await fetch(write?endpoint+'?on_conflict=user_id,entry_date':endpoint+'?user_id=eq.'+encodeURIComponent(u)+'&entry_date=eq.1900-01-01&select=body',{method:write?'POST':'GET',headers:{...headers,...(write?{Prefer:'resolution=merge-duplicates,return=minimal'}:{})},...(write?{body:JSON.stringify({user_id:u,entry_date:'1900-01-01',body:$('sample').value,deleted:false})}:{})});if(!response.ok)throw Error('서버 요청 실패 ('+response.status+')');if(token!==t)return;if(!write){const rows=await response.json();$('sample').value=rows[0]?.body||'';$('cloudStatus').textContent=rows.length?'서버 기록 불러오기 성공':'저장된 테스트 기록 없음'}else $('cloudStatus').textContent='서버 저장 성공'}catch(e){$('cloudStatus').textContent=e.message}finally{buttons.forEach(b=>b.disabled=false)}}$('upload').onclick=()=>cloud(true);$('download').onclick=()=>cloud(false);</script><!-- deployment retry -->
-</html>
+<!doctype html><html lang="ko"><meta charset="utf-8"><meta name="viewport" content="width=device-width,initial-scale=1"><title>오늘, 3년 계정 인증</title><style>body{font:16px system-ui;background:#f7f4eb;color:#343d32;max-width:420px;margin:40px auto;padding:20px}input,button{font:inherit;padding:12px;border:1px solid #71876b;border-radius:8px;margin:5px 0}input{box-sizing:border-box;width:100%}button{background:#fffdf8;color:#263b2b;font-weight:700;min-height:48px;min-width:110px;-webkit-appearance:none;appearance:none}button[value=login]{background:#36583d;color:#fff}input{background:#fff;color:#202820;color-scheme:light}button:disabled{opacity:.65}#status{white-space:pre-wrap}a{color:#36583d}label{display:block;margin:16px 0}p{line-height:1.6}</style>
+<meta name="referrer" content="no-referrer">
+<h1><a href="https://three-year-diary-retro.softcrow35.chatgpt.site/">오늘, 3년</a></h1>
+<p id="status" role="status">계정 인증을 확인하고 있어요.</p>
+<form id="reset" hidden>
+<label>새 비밀번호 (8자 이상)<input id="pw" type="password" minlength="8" required autocomplete="new-password"></label>
+<label>새 비밀번호 확인<input id="repeat" type="password" minlength="8" required autocomplete="new-password"></label>
+<button id="save">비밀번호 변경</button>
+</form>
+<p><a id="retry" hidden href="https://three-year-diary-retro.softcrow35.chatgpt.site/account.html?forgot=1">새 재설정 메일 받기</a></p>
+<p><a href="https://three-year-diary-retro.softcrow35.chatgpt.site/account.html?login=1">로그인 · 회원가입</a></p>
+<script>
+const url='https://yqizrdyxawydbexekmak.supabase.co',key='sb_publishable_h8g8x-nA5RBhgbNMgh4Brg_AeHS9vQV';const $=id=>document.getElementById(id);
+const login = 'https://three-year-diary-retro.softcrow35.chatgpt.site/account.html?login=1';
+const params = new URLSearchParams(location.hash.slice(1) || location.search);
+let access = params.get('access_token');
+history.replaceState(null, '', location.pathname);
+function expired() {
+  access = null;
+  $('reset').reset();
+  $('reset').hidden = true;
+  $('retry').hidden = false;
+  $('status').textContent = '인증 링크가 만료되었거나 유효하지 않아요. 가입 인증은 로그인 화면에서 다시 요청할 수 있어요.';
+}
+if (params.has('error')) expired();
+else if (access && params.get('type') === 'recovery') {
+  $('status').textContent = '새 비밀번호를 설정해 주세요.';
+  $('reset').hidden = false;
+} else if (access && params.get('type') === 'signup') {
+  $('status').textContent = '가입 인증 링크를 확인했어요. 아래에서 로그인해 주세요.';
+} else if (params.get('type') === 'recovery') expired();
+else location.replace(login);
+$('reset').onsubmit = async event => {
+  event.preventDefault();
+  const password = $('pw').value;
+  if (password !== $('repeat').value) {
+    $('status').textContent = '비밀번호가 서로 달라요.';
+    return;
+  }
+  $('save').disabled = true;
+  try {
+    const response = await fetch(url + '/auth/v1/user', {
+      method:'PUT', headers:{apikey:key, Authorization:'Bearer ' + access, 'Content-Type':'application/json'},
+      body:JSON.stringify({password})
+    });
+    if (response.status === 401 || response.status === 403) return expired();
+    const result = await response.json();
+    if (!response.ok || !result.id) {
+      $('status').textContent = result.error_code === 'same_password' ? '기존과 다른 비밀번호를 입력해 주세요.' :
+        result.error_code === 'weak_password' ? '더 안전한 비밀번호를 입력해 주세요.' : '저장하지 못했어요. 잠시 후 다시 시도해 주세요.';
+      return;
+    }
+    access = null;
+    $('reset').reset();
+    $('reset').hidden = true;
+    $('status').textContent = '비밀번호를 변경했어요. 새 비밀번호로 로그인해 주세요.';
+    location.replace(login + '&changed=1');
+  } catch {
+    $('status').textContent = '서버의 응답을 확인하지 못했어요. 연결 상태를 확인해 주세요.';
+  } finally {
+    $('save').disabled = false;
+  }
+};
+</script></html>
